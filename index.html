@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEP ACADEMIC 360 – Student Academic Performance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📊</div>
+      <div class="brand-text">
+        <span class="brand-title">DEP ACADEMIC 360</span>
+        <span class="brand-sub">Academic Dashboard</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="nav-item active" data-section="overview">
+        <span class="nav-icon">🏠</span> Overview
+      </a>
+      <a href="#class-performance" class="nav-item" data-section="class-performance">
+        <span class="nav-icon">🏫</span> Class Performance
+      </a>
+      <a href="#course-performance" class="nav-item" data-section="course-performance">
+        <span class="nav-icon">📚</span> Course Performance
+      </a>
+      <a href="#grade-distribution" class="nav-item" data-section="grade-distribution">
+        <span class="nav-icon">🎓</span> Grade Distribution
+      </a>
+      <a href="#student-table" class="nav-item" data-section="student-table">
+        <span class="nav-icon">👥</span> Student Records
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span>Politeknik Sultan Idris Shah</span>
+      <span>Diploma in Electronic Engineering</span>
+      <span class="demo-badge">⚠ DEMO DATA</span>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrapper">
+
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      <div class="topbar-title">
+        <h1>DEP ACADEMIC 360</h1>
+        <p>Student Academic Performance Dashboard &nbsp;|&nbsp; DEP1A · DEP1B · DEP1C</p>
+      </div>
+      <div class="topbar-badge">DEMO DATA – NOT REAL STUDENT RECORDS</div>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="filters-bar">
+      <div class="filter-group">
+        <label for="filterClass">Filter by Class</label>
+        <select id="filterClass">
+          <option value="ALL">All Classes</option>
+          <option value="DEP1A">DEP1A</option>
+          <option value="DEP1B">DEP1B</option>
+          <option value="DEP1C">DEP1C</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterCourse">Filter by Course</label>
+        <select id="filterCourse">
+          <option value="ALL">All Courses</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="searchStudent">Search Student ID</label>
+        <input type="text" id="searchStudent" placeholder="e.g. DEP-001" />
+      </div>
+      <button class="btn-reset" id="resetFilters">↺ Reset Filters</button>
+    </section>
+
+    <!-- CONTENT AREA -->
+    <main class="content-area">
+
+      <!-- KPI CARDS -->
+      <section class="section" id="overview">
+        <h2 class="section-title">📋 Academic Overview</h2>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Total Students</span>
+              <span class="kpi-value" id="kpiStudents">—</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-icon">✅</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Overall Pass Rate</span>
+              <span class="kpi-value" id="kpiPassRate">—</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-red">
+            <div class="kpi-icon">❌</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Overall Failure Rate</span>
+              <span class="kpi-value" id="kpiFailRate">—</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-icon">🎓</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Average GPA</span>
+              <span class="kpi-value" id="kpiAvgGPA">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARTS ROW 1 -->
+      <div class="charts-row">
+        <section class="chart-card section" id="class-performance">
+          <h2 class="section-title">🏫 Class Performance (Pass Rate %)</h2>
+          <div class="chart-container">
+            <canvas id="classChart"></canvas>
+          </div>
+        </section>
+        <section class="chart-card section" id="grade-distribution">
+          <h2 class="section-title">🎓 Grade Distribution</h2>
+          <div class="chart-container chart-doughnut">
+            <canvas id="gradeChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- CHARTS ROW 2 -->
+      <section class="chart-card chart-full section" id="course-performance">
+        <h2 class="section-title">📚 Course Performance (Pass vs Fail)</h2>
+        <div class="chart-container">
+          <canvas id="courseChart"></canvas>
+        </div>
+      </section>
+
+      <!-- STUDENT TABLE -->
+      <section class="section" id="student-table">
+        <h2 class="section-title">👥 Student Performance Records</h2>
+        <div class="table-meta">
+          <span id="tableCount">Showing — records</span>
+          <span class="demo-inline">⚠ DEMO DATA – NOT REAL STUDENT RECORDS</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="studentTable">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Class</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>GPA</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="page-footer">
+      <p>DEP ACADEMIC 360 &copy; 2024 &nbsp;|&nbsp; Politeknik Sultan Idris Shah (PSIS), Malaysia &nbsp;|&nbsp; Diploma in Electronic Engineering (Telecommunication)</p>
+      <p class="footer-demo">⚠ DEMO DATA – NOT REAL STUDENT RECORDS</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
